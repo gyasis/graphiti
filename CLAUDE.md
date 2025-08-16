@@ -12,6 +12,7 @@ Key features:
 - Hybrid retrieval combining semantic embeddings, keyword search (BM25), and graph traversal
 - Support for custom entity definitions via Pydantic models
 - Integration with Neo4j and FalkorDB as graph storage backends
+- Structured output support works best with OpenAI and Gemini providers
 
 ## Development Commands
 
@@ -57,8 +58,8 @@ cd mcp_server/
 # Install MCP server dependencies
 uv sync
 
-# Run with Docker Compose
-docker-compose up
+# Run with Docker Compose (Note: use 'docker compose', not 'docker-compose')
+docker compose up
 ```
 
 ## Code Architecture
@@ -127,6 +128,7 @@ docker-compose up
 - Run specific test methods: `pytest tests/test_file.py::test_method_name`
 - Run only integration tests: `pytest tests/ -k "_int"`
 - Run only unit tests: `pytest tests/ -k "not _int"`
+- Run tests in parallel: `pytest -n auto`
 
 ### LLM Provider Support
 
@@ -140,3 +142,10 @@ When working with the MCP server, follow the patterns established in `mcp_server
 - Use specific entity type filters (`Preference`, `Procedure`, `Requirement`)
 - Store new information immediately using `add_memory`
 - Follow discovered procedures and respect established preferences
+- FOR EVERY AGENT THAT IS ACTIVATED EXCEPT FOR MEMORY-BANK AGENT WE MUST SPAWN MEMORY-BANK AGENT TO TRACK CHANGES
+- Never git track .claude .spectory folders OR CLAUDE.md file
+- For any feature creation, we must spawn both the Git Agent and the Memory Bank Agent to create the relevant branches to develop and test the feature, then merge it back. Both the Git Agent and the Memory Bank Agent must perform incremental saves and commits with version tracking to record all changes.
+- heavily consdier running multiple agent ins parallel or asynchrously instead of synchrounous werh you can for speed and efficiency to complet tasks
+- never enter placeholders unless you absoulute plan to get rid of them at some point..the same whit hardcode valueles when you know dynamical valudes will be provided.....
+- MOST IMPORTANT DO NOT CREATE TESTS AND THEN MODIFY THEM TO PAST THE TEST FOR THE SAKE OF PASSING IF ITS NOT A TRUE FIX.
+- when entering planning mode always coloboarate with gemini mcp to utilize it full ranchg of tools to pair prgramiw with claude code to detemrin the best course of action. you can usetilized multiple rounds if need to coupe wit hthe a tight efficient solution that thinks of everything

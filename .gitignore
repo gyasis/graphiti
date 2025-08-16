@@ -166,3 +166,15 @@ cache.db*
 
 # All DS_Store files
 .DS_Store
+
+# Security - Never track sensitive directories
+.specstory/
+.claude/
+.cursor/
+.memorybank/
+claude.md
+cursor.md
+
+# IDE and cursor files
+.cursorindexingignore
+.cursorrules
